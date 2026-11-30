@@ -148,6 +148,8 @@
 </li>
 <li><a href="#free-ratings-and-cherries">Free Ratings and Cherries</a>
 </li>
+<li><a href="#exposure">Exposure</a>
+</li>
 </ul>
 </li>
 <li><a class="section" href="#3-character-creation">3. Character Creation</a>
@@ -312,11 +314,9 @@
 </li>
 </ul>
 </li>
-<li><a href="#mental-pool-and-visibility">Mental Pool and Visibility</a>
+<li><a href="#mental-pool">Mental Pool</a>
 <ul>
 <li><a href="#composure">Composure</a>
-</li>
-<li><a href="#exposure">Exposure</a>
 </li>
 </ul>
 </li>
@@ -346,7 +346,7 @@
 </li>
 <li><a href="#mental-illness">Mental Illness</a>
 </li>
-<li><a href="#sources-of-composure-optional">Sources of Composure</a>
+<li><a href="#sources-of-composure-optional">Sources of Composure (Optional)</a>
 </li>
 <li><a href="#recovery">Recovery</a>
 </li>
@@ -391,6 +391,14 @@
 </ul>
 </li>
 <li><a class="section" href="#10-exposure">10. Exposure</a>
+<ul>
+<li><a href="#exposure-levels">Exposure Levels</a>
+</li>
+<li><a href="#how-exposure-changes">How Exposure Changes</a>
+</li>
+<li><a href="#at-exposure-6">At Exposure 6</a>
+</li>
+</ul>
 </li>
 <li><a class="section" href="#11-recovery-and-refresh">11. Recovery and Refresh</a>
 </li>
@@ -450,6 +458,8 @@
 <p>A general ability at rating 0 cannot normally be tested. As an optional rule, you may test any general ability at 0 if you can justify basic competence. Use this for desperate combat actions only.</p>
 <h3 id="free-ratings-and-cherries">Free Ratings and Cherries</h3>
 <p>A free rating is a point everyone receives without spending build points. In UNAPT, every character gets Health 1, Composure 1, and Occult Studies 1. A cherry is a special benefit that switches on when your rating in a general ability reaches 8. You keep the cherry even if your pool drops to 0.</p>
+<h3 id="exposure">Exposure</h3>
+<p>Exposure is a shared track from 0 to 6 that measures how close the operation is to becoming public. It is the setting's central failure state and a core mechanic, not a personal resource. The full rules are in section 10.</p>
 <hr>
 <h2 id="3-character-creation">3. Character Creation</h2>
 <p>Create a character in five steps. Choose a concept or role. Spend your investigative build points. Spend 60 general build points, remembering that Health 1 and Composure 1 are free. Optionally buy exotic abilities at 5 points for the first point and 1 for each additional point. Finally, record free Occult Studies 1, a name, and a background.</p>
@@ -708,7 +718,7 @@
 <h4 id="public-relations">Public Relations</h4>
 <p>You manage the public image of your team or others. You unruffle feathers, burnish reputations, downplay failures, and trumpet successes. You can:</p>
 <ul><li>keep a story out of the papers</li><li>put a favourable spin on an incident</li><li>calm an angry official or reporter</li><li>suppress or reduce Exposure</li></ul>
-<p>If you have a rating of 8 or more, you can spend points to suppress one Exposure-raising incident.</p>
+<p>If you have a rating of 8 or more, you can spend points to cancel one Exposure-raising incident.</p>
 <h3 id="perception-and-support">Perception and Support</h3>
 <h4 id="sense-trouble">Sense Trouble</h4>
 <p>Keen perceptions let you spot signs of potential danger to yourself and others. You can:</p>
@@ -718,15 +728,11 @@
 <p>You can perform first aid and treat the sick or injured. You can:</p>
 <ul><li>treat a wound and clear an Injury card</li><li>stabilize a dying character</li><li>diagnose and treat sickness or poison</li><li>restore a character's ability to keep going</li></ul>
 <p>Injury cards list a First Aid Difficulty, and a Medic can make that test to discard the card for the patient, spending points to boost the test. You can also stabilize a dying character; the GM may call for clearing the Final Injury or a Difficulty 6 test. Health never drops below 0 under these rules, so negative-pool stabilization does not apply. If you have a rating of 8 or more, you get 1 free point in Forensics.</p>
-<h3 id="mental-pool-and-visibility">Mental Pool and Visibility</h3>
+<h3 id="mental-pool">Mental Pool</h3>
 <h4 id="composure">Composure</h4>
 <p>Composure measures mental resilience. You get 1 point for free. You can:</p>
 <ul><li>resist a mental intrusion</li><li>keep your nerve in the face of an esoteric phenomenon</li><li>pay the Composure cost of a psychic power</li><li>steady yourself after a shock</li></ul>
 <p>It is a non-ablative pool: you spend it to resist intrusion and pay psychic costs, but it never drops below 0. Mental harm is represented by Shock cards. The full rules are in section 7.</p>
-<h4 id="exposure">Exposure</h4>
-<p>Exposure is a track from 0 to 6, not a pool. It records how visible UNAPT activity has become to the PGOs and the public. You can:</p>
-<ul><li>keep Exposure down by laying low and maintaining a cover story</li><li>reduce Exposure with a Public Relations spend</li><li>let Exposure rise by acting openly, leaving witnesses, or causing damage</li><li>trigger a PGO response at Exposure 6</li></ul>
-<p>Exposure rises from loud operations, witnesses, property damage, press attention, and overt supernatural displays. It falls only through deliberate effort. The full rules are in section 10.</p>
 <hr>
 <h2 id="6-psychic-powers-and-exotic-abilities">6. Psychic Powers and Exotic Abilities</h2>
 <p>Exotic abilities cost 5 build points for the first point and 1 for each additional point.</p>
@@ -795,7 +801,7 @@
 <p>Every unwilling use of Telepathy is a Composure test at Difficulty 4. On a failure, a surface read or a resisting subject gives a Minor Shock, while a planted suggestion or a tampered mind gives a Major Shock. A failed read also forces an intrusive, unwanted detail into the reader's mind. Reading a willing subject costs nothing.</p>
 <h3 id="mental-illness">Mental Illness</h3>
 <p>A Major Shock from esoteric trauma carries one of these disorders, in preferred order: Selective Amnesia, Paranoia, Delusion, Multiple Personality Disorder, Megalomania, Homicidal Mania. Mundane trauma produces a Major Shock representing PTSD, in which the character freezes on reminders and must make a Difficulty 4 test to act.</p>
-<h3 id="sources-of-composure-optional">Sources of Composure</h3>
+<h3 id="sources-of-composure-optional">Sources of Composure (Optional)</h3>
 <p>For every 3 points invested in Composure, name one Source: a personality trait, an activity, or a person or support network. Sources are how a character clears Shock cards and refreshes between cases. Harming a support network can block recovery.</p>
 <h3 id="recovery">Recovery</h3>
 <p>Morale lets you spend points to refresh another PC's Composure point for point. Reassurance lets you spend 2 investigative points to clear a Minor Shock's penalty for one scene. Medic lets you spend 2 points to help clear a Minor Shock caused by physical trauma. Telepathy lets you spend 2 points and make a Difficulty 4 Composure test to steady another mind. Between cases, discard all non-Continuity Shock cards and refresh, provided the character gets real time away and their Sources are intact.</p>
@@ -899,7 +905,36 @@ Discard: a night&#x27;s sleep, or First Aid Difficulty 4.</code></pre>
 <p>Cards state what removes them: a night's sleep, a First Aid test, paying a price, taking a risk, or spending points, usually 1 investigative point.</p>
 <hr>
 <h2 id="10-exposure">10. Exposure</h2>
-<p>Exposure is a track from 0 to 6, separate from pools. It measures how visible UNAPT activity has become to the PGOs and the public. It rises from loud operations, witnesses, property damage, press attention, and overt supernatural displays. It falls through Public Relations spends, laying low, a convincing cover story, and cleaning up after a case. At 6, the PGOs act on you directly. Exposure is the setting's pressure valve: the cost of contact is being seen.</p>
+<p>Exposure measures how close the operation is to becoming public. It is the setting's central failure state: a secrecy breach undermines the legitimacy of the entire organization and moves us one step closer to cannibalization by the PGOs.</p>
+<p><strong>Exposure is a core mechanic.</strong> It is not a side detail or a personal resource. There is one Exposure track for the whole group, shared by every player. It is not spent like a pool, and it starts at 0 at the start of each mission.</p>
+<h3 id="exposure-levels">Exposure Levels</h3>
+<table>
+<thead><tr><th>Exposure</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Clean. No one outside UNAPT knows anything.</td></tr>
+<tr><td>1-2</td><td>Rumors. Local authorities are asking questions.</td></tr>
+<tr><td>3-4</td><td>Investigation. A PGO or press outlet is actively looking.</td></tr>
+<tr><td>5</td><td>Crisis. UNAPT's higher-ups are being called in to account for the players' actions.</td></tr>
+<tr><td>6</td><td>Breach. The mission is over; now the players have to deal with the fallout.</td></tr>
+</tbody></table>
+<h3 id="how-exposure-changes">How Exposure Changes</h3>
+<p>Exposure rises when the operation leaves traces. It falls when the team covers its tracks, detains witnesses, or turns a PGO into a partner. The GM adjusts the shared track by the amounts below, or by 1 for anything similar.</p>
+<table>
+<thead><tr><th>Event</th><th>Exposure</th></tr></thead>
+<tbody>
+<tr><td>A civilian witnesses something supernatural</td><td>+1</td></tr>
+<tr><td>A local authority is lied to and later finds out</td><td>+1</td></tr>
+<tr><td>A PGO learns of the operation before UNAPT reports it</td><td>+2</td></tr>
+<tr><td>The team leaves physical evidence of esoteric activity</td><td>+1</td></tr>
+<tr><td>A fight happens in public</td><td>+1</td></tr>
+<tr><td>A public fight results in a death</td><td>+2</td></tr>
+<tr><td>A cover story holds (Public Relations spend)</td><td>-1</td></tr>
+<tr><td>Witnesses are identified and detained (Interrogation or Impersonate)</td><td>-1</td></tr>
+<tr><td>A PGO is brought in as a partner rather than a rival (Negotiation)</td><td>-1</td></tr>
+</tbody></table>
+<p>A Public Relations spend can also cancel a single Exposure-raising incident when it occurs. At rating 8 or more, this can be done once per mission.</p>
+<h3 id="at-exposure-6">At Exposure 6</h3>
+<p>At Exposure 6, the mission does not automatically fail, but the group faces consequences from a major secrecy breach, and the mission is jeopardized. The GM chooses a response that fits the PGOs involved: a raid on the McMulty and Rand Building, a formal complaint that forces UNAPT leadership to suspend the team, a press campaign that destroys the team's cover, or an attempt to have the team reassigned or disbanded.</p>
 <hr>
 <h2 id="11-recovery-and-refresh">11. Recovery and Refresh</h2>
 <p>Investigative points refresh at the end of a case. General ability pools refresh to rating at the start of a scenario. A partial refresh tops up by a stated number and never exceeds rating. Health and Composure are non-ablative and refresh per scenario. Injury and Shock cards discard at the end of a scenario unless marked Continuity. Between cases, a character refreshes fully if they get genuine time away, and mental refresh also requires their Sources of Composure to be intact.</p>
@@ -920,7 +955,7 @@ Discard: a night&#x27;s sleep, or First Aid Difficulty 4.</code></pre>
 <tr><td>Explosives</td><td>1 free point in Chemistry</td></tr>
 <tr><td>Preparedness</td><td>Once per case, one out-of-budget item</td></tr>
 <tr><td>Morale</td><td>+2 extra when refreshing another PC's Composure (once per case)</td></tr>
-<tr><td>Public Relations</td><td>Spend points to suppress one Exposure incident</td></tr>
+<tr><td>Public Relations</td><td>Spend points to cancel one Exposure incident</td></tr>
 <tr><td>Sense Trouble</td><td>Always notice when watched</td></tr>
 <tr><td>Medic</td><td>1 free point in Forensics</td></tr>
 </tbody></table>
