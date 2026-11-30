@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNAPT Core Rules</title>
+<style>
+  html { background: #fff; }
+  body {
+    margin: 0;
+    color: #000;
+    background: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 1rem;
+    border-right: 1px solid #000;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  nav h1 {
+    font-size: 1rem;
+    margin: 0 0 1rem 0;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+  }
+  nav ul ul {
+    padding-left: 0.9rem;
+  }
+  nav li {
+    margin: 0.25rem 0;
+  }
+  nav a {
+    color: #000;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  main {
+    margin-left: 260px;
+    max-width: 900px;
+    padding: 1rem 2rem 4rem 2rem;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-top: 1.6em;
+    margin-bottom: 0.5em;
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid #000;
+    padding-top: 0.4rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+  }
+  h4 {
+    font-size: 1rem;
+  }
+  p, li {
+    margin: 0.6em 0;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 1em 0;
+    width: 100%;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: bold;
+  }
+  pre {
+    border: 1px solid #000;
+    padding: 0.5rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+  }
+  code {
+    font-family: monospace;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #000;
+    margin: 1.5em 0;
+  }
+  @media (max-width: 700px) {
+    nav {
+      position: static;
+      width: auto;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid #000;
+    }
+    main {
+      margin-left: 0;
+      padding: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+<nav>
+<h1><a href="#top">UNAPT Core Rules</a></h1>
+<ul>
+<li><a href="#1-setting-history-and-context">1. Setting History and Context</a>
+</li>
+<li><a href="#2-core-mechanics">2. Core Mechanics</a>
+<ul>
+<li><a href="#ratings-and-pools">Ratings and pools</a></li>
+<li><a href="#tests">Tests</a></li>
+<li><a href="#difficulty-benchmarks">Difficulty benchmarks</a></li>
+<li><a href="#investigative-and-general-abilities">Investigative and general abilities</a></li>
+<li><a href="#spends">Spends</a></li>
+<li><a href="#contests">Contests</a></li>
+<li><a href="#zero-rated-abilities">Zero-rated abilities</a></li>
+<li><a href="#free-ratings-and-cherries">Free ratings and cherries</a></li>
+</ul>
+</li>
+<li><a href="#3-character-creation">3. Character Creation</a>
+<ul>
+<li><a href="#investigative-build-points">Investigative build points</a></li>
+<li><a href="#general-build-points">General build points</a></li>
+<li><a href="#roles">Roles</a></li>
+</ul>
+</li>
+<li><a href="#4-investigative-abilities">4. Investigative Abilities</a>
+<ul>
+<li><a href="#academic">Academic</a></li>
+<li><a href="#interpersonal">Interpersonal</a></li>
+<li><a href="#technical">Technical</a></li>
+</ul>
+</li>
+<li><a href="#5-general-abilities">5. General Abilities</a>
+<ul>
+<li><a href="#physical">Physical</a></li>
+<li><a href="#mobility-and-access">Mobility and Access</a></li>
+<li><a href="#technical-2">Technical</a></li>
+<li><a href="#social-and-command">Social and Command</a></li>
+<li><a href="#perception-and-support">Perception and Support</a></li>
+<li><a href="#mental-pool-and-visibility">Mental Pool and Visibility</a></li>
+</ul>
+</li>
+<li><a href="#6-psychic-powers-and-exotic-abilities">6. Psychic Powers and Exotic Abilities</a>
+<ul>
+<li><a href="#telepathy-2">Telepathy</a></li>
+<li><a href="#resisting-psychic-effects">Resisting psychic effects</a></li>
+<li><a href="#standing-costs">Standing costs</a></li>
+<li><a href="#interpose">INTERPOSE</a></li>
+</ul>
+</li>
+<li><a href="#7-composure">7. Composure</a>
+<ul>
+<li><a href="#non-ablative">Non-ablative</a></li>
+<li><a href="#shock-cards">Shock cards</a></li>
+<li><a href="#what-calls-for-a-composure-test">What calls for a Composure test</a></li>
+<li><a href="#reading-minds">Reading minds</a></li>
+<li><a href="#mental-illness">Mental illness</a></li>
+<li><a href="#sources-of-composure-optional">Sources of Composure (optional)</a></li>
+<li><a href="#recovery">Recovery</a></li>
+</ul>
+</li>
+<li><a href="#8-combat">8. Combat</a>
+<ul>
+<li><a href="#step-1-objectives">Step 1: Objectives</a></li>
+<li><a href="#step-2-difficulty">Step 2: Difficulty</a></li>
+<li><a href="#step-3-fight-tracker">Step 3: Fight Tracker</a></li>
+<li><a href="#step-4-declare-spends">Step 4: Declare spends</a></li>
+<li><a href="#step-5-order-of-action">Step 5: Order of action</a></li>
+<li><a href="#step-6-take-turns">Step 6: Take turns</a></li>
+<li><a href="#step-7-name-the-victors">Step 7: Name the victors</a></li>
+<li><a href="#step-8-composure-tests-after-deaths">Step 8: Composure tests after deaths</a></li>
+<li><a href="#tolls">Tolls</a></li>
+</ul>
+</li>
+<li><a href="#9-injury-shock-and-hazards">9. Injury, Shock, and Hazards</a>
+<ul>
+<li><a href="#cards">Cards</a></li>
+<li><a href="#final-cards">Final cards</a></li>
+<li><a href="#sample-injury-cards">Sample Injury cards</a></li>
+<li><a href="#sample-shock-cards">Sample Shock cards</a></li>
+<li><a href="#hazards">Hazards</a></li>
+<li><a href="#discarding-cards">Discarding cards</a></li>
+</ul>
+</li>
+<li><a href="#10-exposure">10. Exposure</a>
+</li>
+<li><a href="#11-recovery-and-refresh">11. Recovery and Refresh</a>
+</li>
+<li><a href="#12-reference-tables">12. Reference Tables</a>
+<ul>
+<li><a href="#cherries-at-8">Cherries at 8+</a></li>
+<li><a href="#build-points">Build points</a></li>
+</ul>
+</li>
+<li><a href="#13-optional-dials">13. Optional Dials</a>
+</li>
+<li><a href="#appendix-attribution-and-licensing">Appendix: Attribution and Licensing</a>
+</li>
+</ul>
+</nav>
+<main>
+<h1 id="top">UNAPT - Core Rules</h1>
+<p>A complete, self-contained rules reference for the UNAPT campaign. You do not need any other book to play. Everything referenced here is defined here.</p>
+<p>UNAPT is a GUMSHOE game. This document uses the GUMSHOE system and the UNAPT setting; the required attribution notice is in the appendix.</p>
+<hr>
+<h2 id="1-setting-history-and-context">1. Setting History and Context</h2>
+<p>During World War 2, esoteric knowledge was weaponized to a degree hitherto unseen. This so-called "phantom war" played out secretly at a global scale, starting with a clumsy attempt to remotely assassinate high-ranking Nazi official and prominent Thulean Gisfrid Ritter by MI6 in 1939. As research in the area expanded, techniques and counter-techniques of esoteric warfare were developed, leading to an arms race. The belligerents raced to collect as many ancient manuscripts and occupy as many places of power as possible, and even amongst allies discoveries were preciously guarded. Vast national libraries and databases were constructed. Cults and secret societies were gobbled up and dispersed into the bloodstream of the war machine. In the highest echelons, secular military and political bodies began to blend with the arcane hierarchies and lineages from which they plundered. When the war drew to an end, these phantom power structures persisted, going on to form the hidden bedrock of the cold war.</p>
+<p>In 1949, a secret conclave of representatives from the original five permanent members of the security council was held at Lake Success, New York. The aim of this meeting, later known in esoteric circles as the "New York Agenda", was to find a common ground on the topic of de-escalation and disarmament. The proliferation of secret knowledge, perhaps even moreso than its more public nuclear equivalent, represented a severe threat to the safety stability of the world. While a nuclear bomb could obliterate a city in an instant, it required considerable expertise, manufacturing capability, and raw resources to produce. On the other hand, someone initiated in the Ritual of The Red Hand (for example) could reach through the ether and pop the head of a psionically undefended enemy leader (or anyone they wanted) like a grape with only 2 quarts of goat blood and 30 minutes of chanting. Prior to the war, the knowledge necessary for this type of warfare, which had once been passed only from adept to initiate, from one tradition to another, each swearing to use it responsibly and only when absolutely necessary (though definitions of necessary varied considerably). Now, anyone of high enough security clearance could walk into the National Archives Building and conjure up the recipe for mass murder with a single index punchcard. The secret resolutions proposed in 1949 and collectively grouped into the New York Agenda were as follows:</p>
+<p>The creation of nationally-associated and mutually cooperative Paranormal Governmental Organizations (PGOs) in each member nation. (Unanimously affirmed)</p>
+<p>A program of recruitment or (if recruitment was impossible) assassination to be conducted against targets with Esoteric Knowledge (EK) outside of the PGOs, at a national level. (Unanimously affirmed)</p>
+<p>A program of suppression of EK, intended to fully discredit the concepts of magic, psionics, and the supernatural in general, at a national level. (Unanimously affirmed)</p>
+<p>The establishment of a supervisory body, the United Nations Anomalous Phenomena Observatory (UNAPO) to monitor spread and usage of EK and share observations with member nations. (Unanimously affirmed)</p>
+<p>The establishment of an active task force, the United Nations Anomalous Phenomena Taskgroup (UNAPT) to respond to supernatural incidents and suppress unapproved groups making use of EK. (Unanimously affirmed)</p>
+<p>Funding for the observatory and task group would be drawn from member nations, and both were intended to act as supranational entities, to which the national organizations would be essentially subservient extensions. Before the ink had dried, though, scheming had already begun. Each signatory fully intended to push the both the spirit and letter of the New York Agenda to its very limits. The representatives at Lake Success, naturally, went on to lead the organizations they created, positioning themselves as modern high priests and master masons.</p>
+<p>The year is now 2008. While resolutions 1, 2 and 3 of the New York Agenda saw enthusiastic adoption, the bodies that had been intended to oversee them have been left to wither on the vine. The PGOs have ballooned in power and influence, pulling the strings of power at a global scale, while the budget of UNAPO and UNAPT have remained stagnant since the mid-sixties. Officially, they continue to serve their regulatory function and continue to receive funding, but a posting to UNAPO or UNAPT is considered the worst thing that could happen to the career of a burgeoning Paranormalist. With their shoestring budget, UNAPT can afford to deploy only a few field groups, and frustratingly they often find themselves in conflict with those same PGOs that should be under their supervision. To make matters worse, as the only non-national groups with significant knowledge of the paranormal, UNAPO and UNAPT represent a perceived threat to the secrecy and exclusivity established by the New York Agenda, and the cabals lurking at the head of the PGOs would love to see them abolished permanently. Only a tenuous attachment to the relative international calm the Agenda created has prevented them from being totally dismantled. But now, with incidents of magical and supernatural violence continuously on the rise, and the race to acquire and hoard knowledge now more intense than ever, it seems only a matter of time until someone attempts to immanentize their particular form of escheton.</p>
+<p>You play as the members of a UNAPT field group. You are one of the last remaining threads in the fraying fabric of international paranormal relations, and possibly reality itself. You could have come to this point through a number of possible routes. The most common is as a posting from one of the PGOs: U.S.A., China (originally, the ROC, now the PRC), the U.K., France, or Russia (formerly U.S.S.R). Alternatively, you may have been recruited directly from the population by UNAPO agents. A small minority seek out UNAPT for personal or ideological reasons, with varying levels of pre-existing paranormal knowledge. As a UNAPT field group you are operating out of the McMulty and Rand Building in Lake Success, New York. A far cry from the U.N.'s picturesque New York headquarters, the McMulty and Rand Building is a late 60s era office building overrun by mildew, stained carpets, unpleasantly flickering fluorescent lightbulbs, and row upon row of cubicles. both UNAPO and UNAPT operate from this building, with UNAPO taking up most of the above ground office space, whilst UNAPT management is stuck in the basement. The building masquerades to the public as a paper manufacturing corporation.</p>
+<p>UNAPT, given their shoestring budget, does not have an abundance of advanced technology and weaponry. Agents are expected to supply and maintain their own weaponry using a small stipend, as well as purchase their own ammunition. You have access to a single Robinson R66 helicopter (on the roof of the MRB), a 1972 Learjet 25 (stored in a hanger at New York La Guardia Airport), a 1982 Dodge Ram cargo van (parked at the MRB garage) and a 1985 Peterbilt 359 tractor trailer (at a private storage site 3 miles away from the MRB). Despite this you have to fight like, skeletons and elder gods and shit. Sorry!</p>
+<p>The one thing you don't lack is knowledge. Because of reporting requirement established back in 1949, PGOs are required to file duplicate reports on supernatural phenomena to UNAPO within 2 years of encountering them. Usually this knowledge arrives only after the full 2 year delay, and it seems likely that the juiciest stuff is held back, but UNAPO (and by association UNAPT) has a sizeable archive containing information about all manner of paranormal threats, horrifying creatures, systems of magic, and essentially anything you could imagine.</p>
+<hr>
+<h2 id="2-core-mechanics">2. Core Mechanics</h2>
+<h3 id="ratings-and-pools">Ratings and pools</h3>
+<p>Every ability has a rating and a pool. The rating stays fixed during play. The pool starts equal to the rating and falls as you spend points.</p>
+<h3 id="tests">Tests</h3>
+<p>To test an ability, roll one d6 and add any points you spend from the relevant pool. If the total equals or beats the Difficulty Number, usually 4, you succeed. If it falls short, you fail. Each point spent adds 1. Do not spend more than you can afford to lose. The margin is your total minus the Difficulty.</p>
+<h3 id="difficulty-benchmarks">Difficulty benchmarks</h3>
+<table>
+<thead><tr><th>Difficulty</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>2-3</td><td>easy; routine for a trained professional</td></tr>
+<tr><td>4</td><td>standard</td></tr>
+<tr><td>5-6</td><td>hard</td></tr>
+<tr><td>7-8</td><td>very hard; specialist</td></tr>
+<tr><td>9+</td><td>extraordinary</td></tr>
+</tbody></table>
+<h3 id="investigative-and-general-abilities">Investigative and general abilities</h3>
+<p>Investigative abilities gather information and move the plot. If you have the right ability at rating 1 or more and you are in the right place, you get the basic clue automatically. Spends buy extra detail or an advantage. General abilities overcome opposition and carry risk. You test them, and they can fail.</p>
+<h3 id="spends">Spends</h3>
+<p>You spend investigative points to gain benefits beyond the basic clue: extra detail, a useful contact, or an edge in a scene. You never need to spend to find the clue that moves the story forward.</p>
+<h3 id="contests">Contests</h3>
+<p>When two characters actively work against each other, each tests the contested ability. The first to fail loses. The GM may give the advantaged side a lower Difficulty. Contests are the usual way to resolve opposed action outside combat.</p>
+<h3 id="zero-rated-abilities">Zero-rated abilities</h3>
+<p>A general ability at rating 0 cannot normally be tested. As an optional rule, you may test any general ability at 0 if you can justify basic competence. Use this for desperate combat actions only.</p>
+<h3 id="free-ratings-and-cherries">Free ratings and cherries</h3>
+<p>A free rating is a point everyone receives without spending build points. In UNAPT, every character gets Health 1, Composure 1, and Occult Studies 1. A cherry is a special benefit that switches on when your rating in a general ability reaches 8. You keep the cherry even if your pool drops to 0.</p>
+<hr>
+<h2 id="3-character-creation">3. Character Creation</h2>
+<p>Create a character in five steps. Choose a concept or role. Spend your investigative build points. Spend 60 general build points, remembering that Health 1 and Composure 1 are free. Optionally buy exotic abilities at 5 points for the first point and 1 for each additional point. Finally, record free Occult Studies 1, a name, and a background.</p>
+<h3 id="investigative-build-points">Investigative build points</h3>
+<p>There are 36 investigative abilities. The number of build points depends on the number of players.</p>
+<table>
+<thead><tr><th>Players</th><th>Investigative build points</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>29</td></tr>
+<tr><td>3</td><td>22</td></tr>
+<tr><td>4</td><td>20</td></tr>
+<tr><td>5+</td><td>18</td></tr>
+</tbody></table>
+<p>Players who attend only occasionally get full points but do not count toward the total. Spread your points widely, because a rating of 1 already makes you professionally competent.</p>
+<h3 id="general-build-points">General build points</h3>
+<p>Each character gets 60 general build points. Health 1 and Composure 1 are free. Your second-highest general rating must be at least half your highest.</p>
+<h3 id="roles">Roles</h3>
+<p>A package is a set of minimum requirements, not a fixed build. Meet the minimums first, then spend your remaining points however you like. The five packages below cover the roles a UNAPT field group usually needs.</p>
+<h4 id="operative">Operative</h4>
+<p>The core of a field group, the operative is a trained combatant specializing in conventional weapons and military tactics. Typically they are drawn from military or paramilitary backgrounds, although there are always exceptions. Operatives tend to be the most grounded members of the group, issuing orders and deciding strategies on a moment-to-moment basis. In combat, they generally prefer the more direct approach. After all, most things can still be killed by bullets, supernatural or not.</p>
+<p>Investigative: Authority 1, Cop Talk 1, Notice 1, Streetwise 1, Tradecraft 1. General: Athletics 4, Infiltration 4, Scuffling 4, Shooting 6. Suggested extras: Preparedness, Surveillance, Intimidation.</p>
+<h4 id="technician">Technician</h4>
+<p>When you're forced to make do with scraps, you place a high premium on the ability to improvise. Technicians are highly valued at UNAPT. They are responsible for maintaining and developing equipment for use by the field groups. Traditionally this has meant mechanical equipment, but recently software has started to play a large role as well. As part of a field ground, they will typically be the driver, explosives expert, camera operator, and essentially whatever else requires specific technological knowhow. In combat, they rely on standard firearms, improvised weaponry, and high explosives.</p>
+<p>Investigative: Chemistry 1, Data Retrieval 1, Evidence Collection 1, Forensics 1, Notice 1. General: Driving 4, Explosives 4, Mechanics 6, Preparedness 4. Suggested extras: Document Analysis, Photography, Piloting.</p>
+<h4 id="diplomat">Diplomat</h4>
+<p>UNAPT has a dual mandate: to respond to paranormal events and to keep those events secret. The field diplomat specializes in the latter, negotiating with local authorities or PGOs, identifying and detaining witnesses, setting up plausible cover stories and wrangling external support as needed. Usually, a secrecy breach is the worst thing that can happen to a UNAPT operation; it undermines the legitimacy of the entire organization and moves us one step closer to cannibalization by the PGOs. For this reason, having a diplomat in the field group is considered essential for almost every op. In combat, they rely on stealth to get the upper hand on their opponents, either shooting from a long distance or using silenced weaponry.</p>
+<p>Investigative: Bureaucracy 1, Negotiation 1, PGO Politics 1, Reassurance 1, Respect 1. General: Driving 4, Morale 6, Public Relations 4, Surveillance 4. Suggested extras: Authority, Cop Talk, Law.</p>
+<h4 id="psychic">Psychic</h4>
+<p>Psychics are born, not made. Touched by the rare gift of psionic ability, psychics are incredibly rare and in high demand from PGOs (and from UNAPT). The gift confers many abilities, including the ability to read minds, influence the physical world through telekinesis and pyrokinesis, communicate telepathically, perform remote viewing, and generally do all the cool stuff you typically associate with psychics. As part of a field group, the psychic often acts as the team leader or scout. Their abilities allow them to maintain a holistic view of the situation, faciliate communication between squad members, and identify threats early. In combat, they use their powers to bombard the minds and bodies of their enemies.</p>
+<p>Exotic: Inception 1 (5 build points). Investigative: Notice 1, Occult Studies 1, Research 1, Telepathy 1. General: Athletics 4, Composure 4, Preparedness 4, Sense Trouble 4. Suggested extras: Reassurance, Telekinesis, more Composure.</p>
+<h4 id="esotericist">Esotericist</h4>
+<p>Esotericists are the most ecclectic members of UNAPT. Drawn from a wide variety of backgrounds, they are often former cult leaders, sorcerers and fortune tellers, but just as often former scientists, historians and archivists. Esotericists are those who have devoted themselves to the study of esoteric knowledge. Often ridiculed by their peers and family, being inducted into a paranormal organization often serves as a sort of vindication and rebirth. Their knowledge forms the backbone of UNAPO and UNAPT, and as such they are almost always headhunted directly by UNAPO agents. As part of a field group, the provide operational support, helping decipher the cause and origins of supernatural effects, the weaknesses of supernatural creatures, and the history of occult phenomena. In combat, no two esotericists are alike. Some prefer firearms or other conventional weapons, while others may be versed in forms of magic with combat applications.</p>
+<p>Investigative: Archives 1, Comparative Religion 1, Linguistics 1, Occult Studies 1, PGO Politics 1. General: Infiltration 4, Mechanics 4, Preparedness 4, Surveillance 4. Suggested extras: Magical Practice (exotic), Research, Textual Analysis.</p>
+<p>Remember that Health 1, Composure 1, and Occult Studies 1 are free. The minimums above count those free ratings. Inception is bought from the general pool at the exotic cost of 5 points.</p>
+<hr>
+<h2 id="4-investigative-abilities">4. Investigative Abilities</h2>
+<p>Investigative abilities gather information and move the story forward. A rating of 1 or more is enough to get the basic clue when you are in the right place. Spends buy extra detail or an advantage.</p>
+<p>The sample spends under each ability are examples. You can propose other benefits, and the GM decides whether they are possible.</p>
+<h3 id="academic">Academic</h3>
+<h4 id="anthropology">Anthropology</h4>
+<p>You are an expert in the study of human cultures, from the stone age to the Internet age. You can:</p>
+<ul><li>identify artifacts and rituals of living cultures</li><li>describe the customs of a foreign group or local subculture</li><li>extrapolate the practices of an unknown culture from similar examples</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): recognize the cultural origin of a ritual object at a glance. Medium (2 points): predict how a local community will react to a UNAPT presence. High (3 points): reconstruct a lost practice from fragments and gain a contact who still follows it.</p>
+<h4 id="archaeology">Archaeology</h4>
+<p>You excavate and study the structures and artifacts of historical cultures and civilizations. You can:</p>
+<ul><li>tell how long something has been buried</li><li>identify artifacts by culture and usage</li><li>distinguish real artifacts from fakes</li><li>navigate inside ruins and catacombs</li><li>spot well-disguised graves and underground hiding places</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): date a burial or structure closely enough to place it in a timeline. Medium (2 points): identify a site as a deliberate decoy or a genuine place of power. High (3 points): navigate a collapsed catacomb without a map and find a hidden chamber.</p>
+<h4 id="archives">Archives</h4>
+<p>You know the UNAPO archive: its card catalogues, microfiche, sealed stacks, and the filing conventions of five national PGOs. You can:</p>
+<ul><li>retrieve a PGO report, even one filed under a misleading title</li><li>reconstruct a case history from fragmentary or cross-referenced records</li><li>spot gaps, redactions, and late amendments in a report</li><li>identify which PGO filed a report and what it probably left out</li><li>work out what the archive should contain on a subject, and therefore what is missing</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): pull a specific PGO report from a badly indexed stack. Medium (2 points): reconstruct a redacted case from cross-references and margin notes. High (3 points): identify a pattern of suppression across several PGOs and name the office behind it.</p>
+<h4 id="comparative-religion">Comparative Religion</h4>
+<p>You study religions in their various forms, both ancient and modern. You can:</p>
+<ul><li>supply information about religious practices and beliefs</li><li>quote relevant passages from the major scriptures</li><li>recognize the names and attributes of saints, gods, and other figures of worship</li><li>identify whether a practice or ritual is orthodox or heretical</li><li>fake, or in some traditions officiate at, a religious ceremony</li></ul>
+<p>This ability covers what people believe and how they worship. Occult Studies covers hermetic practice and the historical reality of magic.</p>
+<p><strong>Sample spends.</strong> Low (1 point): recognize a ritual as heretical or orthodox. Medium (2 points): quote the passage a cult is misusing and explain how they have twisted it. High (3 points): officiate at a ceremony well enough to pass as clergy and gain access to a closed rite.</p>
+<h4 id="geology">Geology</h4>
+<p>You are an expert on rocks, soils, minerals, and the primordial history of the Earth. You can:</p>
+<ul><li>analyze soil samples, crystals, minerals, and similar materials</li><li>determine the age of a rock stratum</li><li>date and identify fossils</li><li>identify promising sites for oil or water wells, mines, and similar works</li><li>anticipate volcanism, seismic events, avalanches, and other earth phenomena</li><li>recognize places of power by their geology and ley-line structure</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): tell whether soil at a scene matches the local area. Medium (2 points): identify a place of power by its ley-line structure. High (3 points): predict a seismic or volcanic event in time to evacuate a site.</p>
+<h4 id="history">History</h4>
+<p>You are an expert in recorded human history, with an emphasis on political, military, economic, and technological developments. You can:</p>
+<ul><li>recognize obscure historical allusions</li><li>recall capsule biographies of famous historical figures</li><li>tell where and when an object made during historical times was fashioned</li><li>identify the period of an article of dress or costume</li><li>trace the wartime and Cold War provenance of an artifact or manuscript</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): date an object or costume to a decade. Medium (2 points): trace a manuscript's wartime provenance through three countries. High (3 points): connect a current PGO faction to a Cold War operation and produce the documentary trail.</p>
+<h4 id="languages">Languages</h4>
+<p>You are verbally fluent and literate in one language per rating point, in addition to your native tongue. You can:</p>
+<ul><li>converse with a speaker of a language you know</li><li>read and write documents in that language</li><li>recognize a language when you hear or see it</li><li>pass as a fluent speaker in a region where that language is spoken</li><li>translate a short passage, given time</li></ul>
+<p>You may specify your languages when you create your character or choose them during play. You may elect to be literate in an ancient language that is no longer spoken.</p>
+<p><strong>Sample spends.</strong> Low (1 point): understand a related dialect well enough to get the gist. Medium (2 points): read a dead language you have not studied, using your knowledge of its family. High (3 points): pass as a native speaker in a region you have never visited.</p>
+<h4 id="law">Law</h4>
+<p>You are familiar with the criminal and civil laws of your home jurisdiction, and broadly acquainted with foreign legal systems. At a rating of 2 or more you are a bar-certified attorney. You can:</p>
+<ul><li>assess the legal risks of a course of action</li><li>understand lawyerly jargon</li><li>argue with police and prosecutors</li><li>cite the New York Agenda and UNAPO's charter to claim jurisdiction</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): cite the statute that gives UNAPT jurisdiction. Medium (2 points): tie a PGO in procedural knots long enough to finish an operation. High (3 points): get a warrant or court order that a local authority cannot ignore.</p>
+<h4 id="linguistics">Linguistics</h4>
+<p>You are an expert in the principles and structures underlying languages. You can:</p>
+<ul><li>decipher the basic meaning of an unknown language from a large enough sample of text</li><li>identify the languages most similar to an unknown language</li><li>identify artificial, alien, and made-up languages</li><li>recognize cipher-forms and constructed scripts used by occult traditions</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): identify the language family of an unknown text. Medium (2 points): decipher the basic meaning of a short inscription. High (3 points): reconstruct a constructed occult script and read a ritual's instructions.</p>
+<h4 id="occult-studies">Occult Studies</h4>
+<p>You are an expert in the historical study of magic, superstition, and hermetic practice from the stone age to the present. You can:</p>
+<ul><li>identify the cultural traditions behind a ritual from examining its physical aftermath</li><li>supply historical facts about occult traditions</li><li>guess the intended effect of a ritual from its physical aftermath</li><li>identify occult activity as the work of informed practitioners, dilettantes, or a national PGO's working group</li><li>recognize the signature methods of a known tradition, lineage, or school</li></ul>
+<p>This ability lets you recognize and describe working esoteric practice. It does not let you perform magic. That requires Magical Practice.</p>
+<p><strong>Sample spends.</strong> Low (1 point): identify the tradition behind a ritual site. Medium (2 points): predict the next step in a ritual from its physical traces. High (3 points): recognize a working esoteric practice and name the practitioner's school, giving you a lead.</p>
+<h4 id="pgo-politics">PGO Politics</h4>
+<p>You understand the Paranormal Governmental Organizations as institutions: their chains of command, rivalries, budgets, and the cabals at their heads. You can:</p>
+<ul><li>identify which PGO a Paranormalist belongs to and roughly where they sit in it</li><li>predict how a PGO will react to a UNAPT operation, and who will object</li><li>know which PGOs are feuding and over what</li><li>recognize the fingerprints of a PGO's internal faction in an operation</li><li>find the person inside a PGO who actually wants UNAPT to succeed</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): identify which PGO a stranger belongs to. Medium (2 points): predict which PGO faction will block a UNAPT request and who to approach instead. High (3 points): find the sympathetic official inside a hostile PGO and arrange a private meeting.</p>
+<h4 id="research">Research</h4>
+<p>You know how to find factual information in books, records, and official sources. You can:</p>
+<ul><li>find a fact in a library, archive, or official record</li><li>track down a rare book, report, or newspaper clipping</li><li>follow a citation trail back to its source</li><li>confirm or debunk a claim against reliable references</li><li>reach a useful contact from your files</li></ul>
+<p>You are as comfortable with a card catalogue and microfiche reader as with an Internet search engine. Your contacts file is full of phone numbers for exotic and useful people.</p>
+<p><strong>Sample spends.</strong> Low (1 point): find a fact in a library or archive. Medium (2 points): track down a rare report or clipping through interlibrary contacts. High (3 points): assemble a complete case file from scattered sources and find the one document everyone missed.</p>
+<h4 id="telepathy">Telepathy</h4>
+<p>You can read minds. Telepathy is a trained discipline that opens a channel and lets you listen. It is not a power you switch on and off. Rating 1 means you can do it at all; spending points buys depth and clarity.</p>
+<p>You must have at least 1 point in Inception to buy or use Telepathy. Without Inception you cannot buy it at any price, and a rating granted by another route does not work.</p>
+<p>A rating of 1 or more lets you use the ability. You can:</p>
+<ul><li>read the surface thoughts of a willing or unaware subject at close range</li><li>tell whether a mind is present behind a wall, a door, or a closed helmet</li><li>recognize when a mind has been tampered with, and by what kind of influence</li><li>sense the emotional state of a room</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): read a specific surface thought or memory the subject is holding in mind. Medium (2 points): push past surface thought to a buried memory or an actively maintained lie, or send a short message to a mind you can see or have touched. High (3 to 4 points): read an actively resisting subject or read at range through a wall or vehicle (3), or plant a suggestion (4).</p>
+<p>Telepathy does not translate. You receive thought in the subject's own language and idiom; without Languages or Linguistics you get impressions rather than sentences. A mind trained against intrusion counts as actively resisting and may notice the attempt. Reading a mind is not the same as understanding it; the GM tells you what the subject is thinking, not what it means. Every use on an unwilling subject calls for a Composure test, with a Minor Shock for a surface read and a Major Shock for a suggestion or a tampered mind.</p>
+<h4 id="textual-analysis">Textual Analysis</h4>
+<p>By studying the content of texts, as opposed to their physical characteristics, you can draw reliable inferences about their authorship. You can:</p>
+<ul><li>determine whether an anonymous text is the work of a known author</li><li>determine the era in which a text was written</li><li>identify the writer's region and level of education</li><li>tell a real work by an author from a false one</li><li>detect a text that has been translated, paraphrased, or deliberately corrupted</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): identify the era of an anonymous text. Medium (2 points): determine whether a text is a translation or a deliberate corruption. High (3 points): match a text to a known author and prove it, giving the team a name.</p>
+<h3 id="interpersonal">Interpersonal</h3>
+<h4 id="authority">Authority</h4>
+<p>You know how to present yourself as the person in charge, whether that is a government official, a military commander, or a police officer. You speak the lingo of soldiers and law enforcement, and you know how to make people feel confident and relaxed in your presence. You can:</p>
+<ul><li>command the attention of people who need problems solved</li><li>impersonate a law enforcement officer</li><li>ply cops and soldiers for confidential information</li><li>fit into a military organization, with people assuming you are a soldier or an officer</li><li>get excused for minor infractions</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): get a uniformed officer to answer a question. Medium (2 points): impersonate a federal agent long enough to take control of a scene. High (3 points): command a PGO strike team to stand down, at least for one scene.</p>
+<h4 id="bullshit-detector">Bullshit Detector</h4>
+<p>You can tell when some people are lying. You can:</p>
+<ul><li>tell when a subject is lying through body language</li><li>spot when someone is putting on a false front</li><li>notice when a person is uncomfortable with a question</li><li>catch a rehearsed answer that does not fit the moment</li></ul>
+<p>You must usually be interacting with them or observing them from close range. The sense does not tell you what they are lying about, and it does not see through the lie to the truth.</p>
+<p><strong>Sample spends.</strong> Low (1 point): tell that a witness is lying. Medium (2 points): identify which part of a statement is rehearsed. High (3 points): catch a professional liar in a specific lie and pin down what they are hiding.</p>
+<h4 id="bureaucracy">Bureaucracy</h4>
+<p>You know how to navigate a bureaucratic organization, whether it is a government office or a large business. You can:</p>
+<ul><li>convince officials to provide sensitive information</li><li>gain credentials on false pretences</li><li>find the person who really knows what is going on</li><li>locate offices and files</li><li>borrow equipment or supplies</li><li>stall, escalate, or bury a request inside UNAPO or a PGO</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): find the right office and the right form. Medium (2 points): borrow equipment or credentials from a PGO without a paper trail. High (3 points): bury a UNAPT operation inside a PGO's own procedures so it cannot be stopped in time.</p>
+<h4 id="cop-talk">Cop Talk</h4>
+<p>You know how to speak the lingo of police officers and make them feel confident and relaxed in your presence. You can:</p>
+<ul><li>ply cops for confidential information</li><li>get excused for minor infractions</li><li>imply that you are a colleague authorized to take part in their cases</li><li>build a working relationship with a local force before an operation</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): get a patrol officer to share a rumor. Medium (2 points): be treated as a colleague and walk a crime scene. High (3 points): get a detective to hand over case files and keep the local force off your back.</p>
+<h4 id="impersonate">Impersonate</h4>
+<p>You are good at posing as another person, whether you are misrepresenting yourself briefly on the phone or spending a long time undercover in a fictional identity. You can:</p>
+<ul><li>pass yourself off as someone else on the phone</li><li>adopt a fictional identity for a meeting or a long assignment</li><li>mimic a voice or mannerism well enough to fool a casual listener</li><li>bluff your way past a receptionist or a guard</li></ul>
+<p>Brief voice-only mimicry requires a spend of at least 1. Face-to-face impersonation requires a spend of 2 or 3 points for every five minutes of sustained contact.</p>
+<p><strong>Sample spends.</strong> Low (1 point): pass as someone else on the phone. Medium (2 points): hold a face-to-face identity for a short meeting. High (3 points): maintain a deep cover identity through a long assignment.</p>
+<h4 id="interrogation">Interrogation</h4>
+<p>You are trained in extracting information from suspects and witnesses in a formal, police-style interview. You can:</p>
+<ul><li>get a suspect to contradict an earlier statement</li><li>press a witness for details they would rather omit</li><li>break down a rehearsed cover story</li><li>extract a confession or a useful admission</li></ul>
+<p>The subject must be confined or feel under threat of confinement, and must recognize your authority, whether it is real or feigned.</p>
+<p><strong>Sample spends.</strong> Low (1 point): get a suspect to contradict themselves. Medium (2 points): break a rehearsed cover story. High (3 points): extract a full confession or a name that unlocks the case.</p>
+<h4 id="intimidation">Intimidation</h4>
+<p>You elicit cooperation by seeming physically imposing, invading personal space, and adopting a commanding manner. You can:</p>
+<ul><li>gain information</li><li>inspire the subject to leave the area</li><li>quell a subject's desire to attempt violence against you or others</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): make a subject back down. Medium (2 points): clear a room or a doorway without violence. High (3 points): terrify a hardened contact into giving up something they swore to keep.</p>
+<h4 id="negotiation">Negotiation</h4>
+<p>You are an expert at making deals and convincing others that the best arrangement for you is also best for them. You can:</p>
+<ul><li>haggle for goods and services</li><li>mediate hostage situations</li><li>swap favors or information</li><li>broker a jurisdictional agreement with a PGO or local authority</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): haggle for a piece of equipment. Medium (2 points): broker a temporary truce with a local authority. High (3 points): mediate a hostage situation or a PGO jurisdictional standoff.</p>
+<h4 id="reassurance">Reassurance</h4>
+<p>You get people to do what you want by putting them at ease. You can:</p>
+<ul><li>elicit information and minor favors</li><li>allay fear or panic</li><li>instill calm during a crisis</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): calm a frightened witness. Medium (2 points): get a panicking crowd to move in an orderly way. High (3 points): talk a desperate person out of a dangerous act.</p>
+<h4 id="respect">Respect</h4>
+<p>You know the social rituals that let you gain information and favors through a culturally appropriate show of respect. You can:</p>
+<ul><li>gain an audience with a person of rank</li><li>ask a favor without giving offence</li><li>show the proper deference to a local custom or hierarchy</li><li>persuade a proud subject to help you</li></ul>
+<p>This ability applies to subjects who consider themselves figures of authority, or who hold real or imagined power over you.</p>
+<p><strong>Sample spends.</strong> Low (1 point): get an audience with a minor official. Medium (2 points): gain a favor from a proud local figure. High (3 points): secure a meeting with a reclusive power broker on the strength of your manners.</p>
+<h4 id="streetwise">Streetwise</h4>
+<p>You know how to behave among criminals and other denizens of the underworld. You can:</p>
+<ul><li>use criminal etiquette to avoid fights and conflicts</li><li>identify unsafe locations and dangerous people</li><li>gather underworld rumors</li><li>find the people who sell, steal, or fence esoteric material</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): find a fence who deals in odd goods. Medium (2 points): learn which gang controls a neighborhood and who to bribe. High (3 points): arrange a meeting with an underworld boss without starting a war.</p>
+<h4 id="tradecraft">Tradecraft</h4>
+<p>You know the techniques of conventional espionage and how to talk to agents when you have to meet them. You can:</p>
+<ul><li>set up and check a dead drop</li><li>spot or conduct a brush pass or car toss</li><li>determine which agency trained a covert operative by examining their tradecraft</li><li>identify good places for recognition signs and cleaning passes</li><li>recall relevant episodes of spying and covert operations</li><li>gather rumors in the covert world</li><li>make contact with operatives without scaring them off</li><li>convey information or threats elliptically without tipping off eavesdroppers</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): set a dead drop. Medium (2 points): spot a tail or a brush pass. High (3 points): run a covert meeting under surveillance and get everyone out clean.</p>
+<h3 id="technical">Technical</h3>
+<h4 id="chemistry">Chemistry</h4>
+<p>You are trained in the analysis of chemical substances. You can:</p>
+<ul><li>identify drugs, pharmaceuticals, toxins, and viruses</li><li>match samples of dirt or vegetation from a piece of evidence to a scene</li><li>identify the components of a ritual preparation or alchemical compound</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): identify a drug or toxin. Medium (2 points): match a soil sample to a scene. High (3 points): identify the components of a ritual preparation and reproduce a safe version.</p>
+<h4 id="cryptography">Cryptography</h4>
+<p>You are an expert in making and breaking codes, from the simple ciphers of old espionage tradecraft to the supercomputer algorithms of the present day. You can:</p>
+<ul><li>break a simple substitution or transposition cipher</li><li>recognize the type of cipher used in a message</li><li>construct a code for your own communications</li><li>spot a hidden message in an apparently ordinary text</li><li>work out the key to a code from a partial example</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): break a simple cipher. Medium (2 points): identify the type of code and the likely key. High (3 points): break a PGO's field cipher and read their traffic.</p>
+<h4 id="data-retrieval">Data Retrieval</h4>
+<p>You use computer and electronic technology to retrieve and enhance information on hard drives and other media. You can:</p>
+<ul><li>recover hidden, erased, or corrupted computer files</li><li>increase the clarity of audio recordings and isolate desired elements</li><li>find detailed, high-resolution images within a blurry video image</li><li>pull records from a PGO database you are not supposed to access</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): recover a deleted file. Medium (2 points): enhance a blurry image or a noisy recording. High (3 points): pull records from a restricted PGO database without leaving a trace.</p>
+<h4 id="document-analysis">Document Analysis</h4>
+<p>You are an expert in the study of physical documents. You can:</p>
+<ul><li>determine a document's approximate age</li><li>identify the manufacturer of the paper</li><li>tell forged documents from real ones</li><li>identify distinctive handwriting</li><li>match typed documents to the typewriters that produced them</li><li>find fingerprints on paper</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): date a document. Medium (2 points): spot a forgery. High (3 points): match a typed document to a specific typewriter and identify the office that produced it.</p>
+<h4 id="electronic-surveillance">Electronic Surveillance</h4>
+<p>You are adept at using sound recording equipment to gather evidence. You can:</p>
+<ul><li>trace phone calls</li><li>plant secret listening devices</li><li>locate listening devices planted by others</li><li>make high-quality audio recordings</li><li>enhance recordings and isolate chosen sounds</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): trace a phone call. Medium (2 points): plant a bug and confirm it works. High (3 points): locate a well-hidden listening device and turn it against its owner.</p>
+<h4 id="evidence-collection">Evidence Collection</h4>
+<p>You are adept at finding, bagging, and tagging important clues. You can:</p>
+<ul><li>spot objects of interest at a crime scene or other investigation site</li><li>note relationships between objects and reconstruct sequences of events</li><li>store objects for forensic analysis without contaminating your samples</li><li>recognize when a scene has been staged or cleaned by professionals</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): spot an object of interest at a scene. Medium (2 points): reconstruct a sequence of events from object relationships. High (3 points): recognize a professionally cleaned scene and find what the cleaners missed.</p>
+<h4 id="forensics">Forensics</h4>
+<p>You can examine a body or a scene and reconstruct what happened. You can:</p>
+<ul><li>determine the cause and approximate time of death</li><li>identify the nature of the weapon or weapons used</li><li>detect intoxicants, poisons, or foreign substances in a body</li><li>reconstruct the sequence of events leading to a death from the wounds</li><li>match physical samples such as blood, hair, tissue, and soil to their source</li><li>identify whether a death was caused by mundane, esoteric, or mixed means</li><li>perform an autopsy, or ask a borrowed lab to perform one</li></ul>
+<p>This ability covers forensic anthropology, entomology, fingerprinting, pathology, and ballistics.</p>
+<p><strong>Sample spends.</strong> Low (1 point): determine cause of death. Medium (2 points): reconstruct the sequence of wounds. High (3 points): identify an esoteric cause of death and the ritual that produced it.</p>
+<h4 id="notice">Notice</h4>
+<p>You are adept at noticing subtle details and finding important clues. You can:</p>
+<ul><li>spot hidden objects and objects of interest at an investigation site</li><li>notice subtle errors in a disguise</li><li>case a location for guards, cameras, multiple entrances, and security response</li><li>notice signs that a location has been searched before</li><li>note relationships between objects at a crime scene and reconstruct sequences of events</li><li>cold read someone by analyzing body language and behavior</li></ul>
+<p>Use Notice when you are deliberately searching for a clue. Use Sense Trouble when danger is about to find you.</p>
+<p><strong>Sample spends.</strong> Low (1 point): spot a hidden object. Medium (2 points): notice a disguise error or a sign of a prior search. High (3 points): cold read a room and identify the one person who does not belong.</p>
+<h4 id="photography">Photography</h4>
+<p>You are proficient with cameras, including still and video photography. You can:</p>
+<ul><li>take useful visual records of crime scenes</li><li>spot manual retouching or digital manipulation in a photograph or video</li><li>realistically retouch and manipulate images</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): take a useful record of a scene. Medium (2 points): spot digital manipulation in an image. High (3 points): reconstruct the original image and reveal what was removed.</p>
+<h4 id="traffic-analysis">Traffic Analysis</h4>
+<p>You know how to reduce a mass of data to meaning and pattern. You can:</p>
+<ul><li>determine which numbers in a set of phone records are calling whom, when, and about what</li><li>determine which cars in a city's traffic pattern are going where, when, and how long they stay</li><li>find patterns in the data flow</li><li>work out the daily routine of an office, military base, museum, or similar site</li><li>find anomalies in the data flow, such as missing records or dogs that did not bark</li><li>find weak spots in security that follows a regular pattern</li><li>identify the source of information or disinformation by tracking its route through the system</li><li>assemble a communications or organizational picture of a social network</li></ul>
+<p><strong>Sample spends.</strong> Low (1 point): trace a set of phone records. Medium (2 points): find a pattern in vehicle traffic. High (3 points): map a PGO's communications network and identify its cutout.</p>
+<hr>
+<h2 id="5-general-abilities">5. General Abilities</h2>
+<p>General abilities overcome opposition and carry risk. Each point spent adds +1 to a test or buys a benefit. Pools refresh at the start of a scenario. A cherry is a special benefit that switches on at rating 8, and you keep it even if your pool drops to 0. General abilities do not use the sample spends that investigative abilities use. A point spent on a general ability adds +1 to a test, or powers the specific use described in the ability.</p>
+<h3 id="physical">Physical</h3>
+<h4 id="athletics">Athletics</h4>
+<p>Athletics allows you to perform general acts of physical derring-do. You can:</p>
+<ul><li>run, climb, swim, and jump</li><li>dodge falling or oncoming objects</li><li>flee a pursuer or chase one down</li><li>keep your footing in a fight or a chase</li><li>pay Tolls in combat</li></ul>
+<p>If you have a rating of 8 or more, when you pay a Toll each Athletics point counts as 2.</p>
+<h4 id="shooting">Shooting</h4>
+<p>You are adept with firearms of every kind, from the service pistol in your shoulder rig to the shotgun under the van seat. You can:</p>
+<ul><li>fire a pistol, rifle, or shotgun</li><li>hit a target at range</li><li>keep your head in a firefight</li><li>use Shooting as the ranged Fighting test in combat</li></ul>
+<p>If you have a rating of 8 or more, once per fight you may declare a precise called shot, such as a disarm, a wing, or a pin, at the normal Difficulty; on a success the GM honours the effect.</p>
+<h4 id="scuffling">Scuffling</h4>
+<p>You can hold your own in hand-to-hand fighting, whether you want to kill, knock out, restrain, or evade. You can:</p>
+<ul><li>fight hand to hand</li><li>grapple, restrain, or disarm an opponent</li><li>knock someone out</li><li>wrestle a man out of a doorway without a sound</li><li>use Scuffling as the close-quarters Fighting test in combat</li></ul>
+<p>If you have a rating of 8 or more, once per fight you may take a 4-point refresh for an evocative description of your action.</p>
+<h4 id="health">Health</h4>
+<p>Health measures your physical resilience. You get Health 1 for free. You can:</p>
+<ul><li>resist the effects of poison, sickness, or exposure</li><li>endure physical hardship</li><li>pay Tolls in combat</li><li>boost a Fighting test with raw stamina</li></ul>
+<p>Health is spent to pay Tolls and to boost Fighting tests, but it never drops below 0 and never by itself decides whether you are in play. Physical harm is represented by Injury cards. Outside combat, Health is the pool for passive hazards such as poison, sickness, and exposure, which also deal Injury cards.</p>
+<h3 id="mobility-and-access">Mobility and Access</h3>
+<h4 id="driving">Driving</h4>
+<p>You are a skilled defensive driver, capable of getting high performance from land vehicles: cars, trucks, vans, and motorcycles. You can:</p>
+<ul><li>evade or conduct pursuit</li><li>avoid collisions or minimize their damage</li><li>spot tampering with a vehicle</li><li>conduct emergency repairs</li></ul>
+<p>For every additional rating point, you may add one land vehicle type to your repertoire, such as motorcycle, transport truck, or tracked vehicle. If you have a rating of 8 or more, you may add one further land vehicle type without spending a rating point.</p>
+<p>Driving covers land vehicles only. Use Piloting for aircraft, watercraft, and spacecraft.</p>
+<h4 id="piloting">Piloting</h4>
+<p>You can operate non-land vehicles: aircraft, watercraft, and spacecraft. In UNAPT this usually means the R66 helicopter and the 1972 Learjet, but the ability also covers boats and any other non-land craft the campaign introduces. You can:</p>
+<ul><li>evade or conduct pursuit</li><li>anticipate bad weather or sea conditions</li><li>avoid collisions or minimize their damage</li><li>spot tampering with a vehicle</li><li>navigate by compass, map, or the stars and keep a sense of direction</li><li>conduct emergency repairs</li></ul>
+<p>If you have a rating of 8 or more, you can operate any plausible aircraft, watercraft, or spacecraft without spending rating points.</p>
+<p>Piloting covers air, sea, and space. Use Driving for land vehicles.</p>
+<h4 id="infiltration">Infiltration</h4>
+<p>You are good at placing yourself inside places you have no right to be, and at getting out again. You can:</p>
+<ul><li>pick locks</li><li>deactivate or evade security systems</li><li>move silently</li><li>find suitable places for forced entry and use them</li><li>pick pockets and plant objects on unsuspecting subjects</li></ul>
+<p>If you have a rating of 8 or more, you get 1 free point in Evidence Collection.</p>
+<h4 id="surveillance">Surveillance</h4>
+<p>You are good at following suspects without revealing your presence. You can:</p>
+<ul><li>guide a team to follow a suspect in short relays so the subject does not realize they are being trailed</li><li>use telescopic equipment to keep watch from a distance</li><li>find undetectable vantage points</li><li>hide in plain sight</li><li>hide, spot sneaks, and blend into a crowd</li><li>perceive potential hazards to yourself or others</li></ul>
+<p>If you have a rating of 8 or more, you get 1 free point in Electronic Surveillance.</p>
+<h3 id="technical-2">Technical</h3>
+<h4 id="mechanics">Mechanics</h4>
+<p>You are good at building, repairing, and disabling devices, from traps to engines, radios, and elevators. You can:</p>
+<ul><li>repair a broken engine, radio, or elevator</li><li>sabotage a device or a vehicle</li><li>jury-rig a tool from scrap</li><li>disable a trap or a security mechanism</li><li>evaluate workmanship and identify a maker</li></ul>
+<p>If you have a rating of 8 or more, you get 1 free point in Document Analysis.</p>
+<h4 id="explosives">Explosives</h4>
+<p>You are an expert in bombs, booby traps, demolition, and ordnance. You can:</p>
+<ul><li>defuse bombs and traps</li><li>handle unstable materials with relative safety</li><li>blow open safes or vaults without damaging the contents, given time</li><li>mix explosive compounds from common chemicals</li><li>construct and detonate explosive devices and booby traps</li><li>plan an ambush or a defence of a prepared position</li><li>reconstruct an exploded bomb and determine the maker's method, materials, and skill</li></ul>
+<p>If you have a rating of 8 or more, you get 1 free point in Chemistry.</p>
+<h4 id="preparedness">Preparedness</h4>
+<p>You expertly anticipate the needs of a mission by packing a kit with necessary gear. You can:</p>
+<ul><li>produce a common tool or piece of gear from your kit</li><li>have the right document, map, or reference on hand</li><li>improvise a solution with ordinary supplies</li><li>declare a plausible item you brought along</li></ul>
+<p>If you have access to your kit, you can produce whatever object the team needs to overcome an obstacle. You make a simple test; on a success, you have the item. Items of obvious utility do not require a test. The limit is narrative credibility. If you have a rating of 8 or more, once per case you may produce one out-of-budget item with an explanation.</p>
+<h3 id="social-and-command">Social and Command</h3>
+<h4 id="morale">Morale</h4>
+<p>Morale is the outward-going counterpart to Composure. When terror makes people freeze or flee, a Morale success brings them back. You can:</p>
+<ul><li>steady a panicking ally</li><li>refresh another PC's Composure</li><li>rally NPC soldiers or officials to act</li><li>keep a group together under fire</li></ul>
+<p>As long as another PC can hear you, you can spend any number of Morale points to refresh that PC's Composure by the same number of points. You cannot refresh your own Composure this way. You can also make Morale tests to motivate NPC soldiers or officials to do what they were trained to do. If you have a rating of 8 or more, once per case you add 2 extra points when you refresh another PC's Composure.</p>
+<h4 id="public-relations">Public Relations</h4>
+<p>You manage the public image of your team or others. You unruffle feathers, burnish reputations, downplay failures, and trumpet successes. You can:</p>
+<ul><li>keep a story out of the papers</li><li>put a favourable spin on an incident</li><li>calm an angry official or reporter</li><li>suppress or reduce Exposure</li></ul>
+<p>If you have a rating of 8 or more, you can spend points to suppress one Exposure-raising incident.</p>
+<h3 id="perception-and-support">Perception and Support</h3>
+<h4 id="sense-trouble">Sense Trouble</h4>
+<p>Keen perceptions let you spot signs of potential danger to yourself and others. You can:</p>
+<ul><li>hear someone sneaking up</li><li>see a hidden or obscured figure</li><li>smell a gas leak or a fire</li><li>sense that a place is about to turn dangerous</li><li>notice when you are being watched</li></ul>
+<p>Information from this ability can save your skin, but it does not directly advance the central mystery. Players never know the Difficulty before deciding how many points to spend, and only one PC attempts per source of trouble. If you have a rating of 8 or more, you always notice when you are being watched.</p>
+<h4 id="medic">Medic</h4>
+<p>You can perform first aid and treat the sick or injured. You can:</p>
+<ul><li>treat a wound and clear an Injury card</li><li>stabilize a dying character</li><li>diagnose and treat sickness or poison</li><li>restore a character's ability to keep going</li></ul>
+<p>Injury cards list a First Aid Difficulty, and a Medic can make that test to discard the card for the patient, spending points to boost the test. You can also stabilize a dying character; the GM may call for clearing the Final Injury or a Difficulty 6 test. Health never drops below 0 under these rules, so negative-pool stabilization does not apply. If you have a rating of 8 or more, you get 1 free point in Forensics.</p>
+<h3 id="mental-pool-and-visibility">Mental Pool and Visibility</h3>
+<h4 id="composure">Composure</h4>
+<p>Composure measures mental resilience. You get 1 point for free. You can:</p>
+<ul><li>resist a mental intrusion</li><li>keep your nerve in the face of an esoteric phenomenon</li><li>pay the Composure cost of a psychic power</li><li>steady yourself after a shock</li></ul>
+<p>It is a non-ablative pool: you spend it to resist intrusion and pay psychic costs, but it never drops below 0. Mental harm is represented by Shock cards. The full rules are in section 7.</p>
+<h4 id="exposure">Exposure</h4>
+<p>Exposure is a track from 0 to 6, not a pool. It records how visible UNAPT activity has become to the PGOs and the public. You can:</p>
+<ul><li>keep Exposure down by laying low and maintaining a cover story</li><li>reduce Exposure with a Public Relations spend</li><li>let Exposure rise by acting openly, leaving witnesses, or causing damage</li><li>trigger a PGO response at Exposure 6</li></ul>
+<p>Exposure rises from loud operations, witnesses, property damage, press attention, and overt supernatural displays. It falls only through deliberate effort. The full rules are in section 10.</p>
+<hr>
+<h2 id="6-psychic-powers-and-exotic-abilities">6. Psychic Powers and Exotic Abilities</h2>
+<p>Exotic abilities cost 5 build points for the first point and 1 for each additional point.</p>
+<table>
+<thead><tr><th>Ability</th><th>Buy-in</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><strong>Inception</strong></td><td>5</td><td>Influence and control minds and perceptions. Unlocks Telepathy. Costs 1 Composure per unwilling use.</td></tr>
+<tr><td><strong>Telekinesis</strong></td><td>5, or 3 with Inception</td><td>Influence the physical world. Costs 1 Health per full-force use; light force free.</td></tr>
+<tr><td><strong>Magical Practice</strong></td><td>5</td><td>Conduct rituals: summon, contact the dead, transform. Requires time, materials, a place, and a price. No cross-discount.</td></tr>
+</tbody></table>
+<p>Owning Inception makes Telekinesis cost 3, and owning Telekinesis makes Inception cost 3. This discount applies only to those two. Magical Practice is learned rather than innate and gets no discount. There are no defensive psychic abilities. Resistance runs through Composure and Shock cards.</p>
+<h3 id="telepathy-2">Telepathy</h3>
+<p>Telepathy is an investigative ability gated behind Inception 1. Its description is in section 4.</p>
+<h3 id="resisting-psychic-effects">Resisting psychic effects</h3>
+<p>The character who acts tests the power against a Difficulty set by the GM. The target does not roll. A PC resisting an NPC uses a Composure test.</p>
+<table>
+<thead><tr><th>Attack</th><th>Defence</th><th>Failure result</th></tr></thead>
+<tbody>
+<tr><td>Inception (suggestion)</td><td>Composure, Difficulty 4</td><td>Effect lands; Minor Shock</td></tr>
+<tr><td>Inception (possession)</td><td>Composure, Difficulty 5</td><td>Effect lands; Major Shock</td></tr>
+<tr><td>Telepathy (read)</td><td>Composure, Difficulty 4</td><td>Read succeeds; Minor Shock</td></tr>
+<tr><td>Telekinesis (thrown object)</td><td>Athletics</td><td>Physical attack; Injury card</td></tr>
+<tr><td>Magical Practice (transformation)</td><td>Composure</td><td>Change begins; Major Shock</td></tr>
+<tr><td>Magical Practice (curse)</td><td>Composure</td><td>Curse lands; Major Shock</td></tr>
+</tbody></table>
+<p>As an option, you can use a two-sided contest instead. Each side tests, and the first to fail loses.</p>
+<h3 id="standing-costs">Standing costs</h3>
+<table>
+<thead><tr><th>Power</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Inception</td><td>Spend 1 Composure per use on an unwilling subject, win or lose. If already at 0, take a Minor Shock instead.</td></tr>
+<tr><td>Telekinesis</td><td>Spend 1 Health per full-force use. Light force is free.</td></tr>
+<tr><td>Magical Practice</td><td>Time, materials, a place, and a price. Failure: Minor Shock, or Major Shock for a high-tier ritual.</td></tr>
+</tbody></table>
+<h3 id="interpose">INTERPOSE</h3>
+<p>If the psychic is present and aware and someone else is targeted by a mental intrusion, the psychic may spend 2 Composure and test Composure at Difficulty 4. On a success, the target is unaffected and the psychic takes the effect against their own Composure, with the appropriate Shock. On a failure, both are affected. This is the psychic's protect/protected role, and it matters because there is normally only one psychic.</p>
+<hr>
+<h2 id="7-composure">7. Composure</h2>
+<p>Composure is the mental pool. Every character gets 1 point for free, and the pool refreshes at the start of a scenario.</p>
+<h3 id="non-ablative">Non-ablative</h3>
+<p>You spend points to improve resistance tests and to pay psychic costs, but the pool never drops below 0. Running out does not take you out of play. Shock cards do. If you fail several tests in one scene, the harm is capped at the worst incident in that scene: you take a single Shock card at the severity of the worst failed incident.</p>
+<h3 id="shock-cards">Shock cards</h3>
+<p>When an incident challenges your composure, make a Composure test. On a success, you take no card and describe how you hold together. On a failure with a margin of 0 or 1, you take a Minor Shock. On a failure with a margin of 2 or more, you take a Major Shock.</p>
+<p>The Final Shock is the third Shock card you take in Tough mode, or the fourth in Forgiving mode. UNAPT uses Forgiving by default. A Final Shock means the character loses all grip on reality and leaves play: sanitarium, shut-in, hermit, or GM-run antagonist.</p>
+<p>As a house option, a player may choose to have the character spend a full case out of play and return with Composure rating permanently reduced by 1 and a permanent Major Shock condition. Use this with player consent.</p>
+<h3 id="what-calls-for-a-composure-test">What calls for a Composure test</h3>
+<p>The incident sets the Difficulty. The margin sets the severity.</p>
+<table>
+<thead><tr><th>Incident</th><th>Difficulty</th></tr></thead>
+<tbody>
+<tr><td>Human opponent attacks with intent to do serious harm</td><td>2</td></tr>
+<tr><td>Vehicle accident serious enough to risk injury</td><td>2</td></tr>
+<tr><td>Human opponent attacks with intent to kill</td><td>3</td></tr>
+<tr><td>Witness an esoteric phenomenon at a distance</td><td>2</td></tr>
+<tr><td>Witness an esoteric phenomenon up close</td><td>3</td></tr>
+<tr><td>Direct target of an esoteric effect</td><td>4</td></tr>
+<tr><td>Grisly murder or accident scene</td><td>4</td></tr>
+<tr><td>Learn a friend or loved one was violently killed</td><td>4</td></tr>
+<tr><td>Discover the corpse of a friend or loved one</td><td>6</td></tr>
+<tr><td>Attacked by an esoteric entity</td><td>6</td></tr>
+<tr><td>See a friend or loved one killed</td><td>7</td></tr>
+<tr><td>See a friend or loved one killed gruesomely</td><td>8</td></tr>
+</tbody></table>
+<p>Killing a helpless or surrendered person is a Difficulty 6 Composure test.</p>
+<h3 id="reading-minds">Reading minds</h3>
+<p>Every unwilling use of Telepathy is a Composure test at Difficulty 4. On a failure, a surface read or a resisting subject gives a Minor Shock, while a planted suggestion or a tampered mind gives a Major Shock. A failed read also forces an intrusive, unwanted detail into the reader's mind. Reading a willing subject costs nothing.</p>
+<h3 id="mental-illness">Mental illness</h3>
+<p>A Major Shock from esoteric trauma carries one of these disorders, in preferred order: Selective Amnesia, Paranoia, Delusion, Multiple Personality Disorder, Megalomania, Homicidal Mania. Mundane trauma produces a Major Shock representing PTSD, in which the character freezes on reminders and must make a Difficulty 4 test to act.</p>
+<h3 id="sources-of-composure-optional">Sources of Composure (optional)</h3>
+<p>For every 3 points invested in Composure, name one Source: a personality trait, an activity, or a person or support network. Sources are how a character clears Shock cards and refreshes between cases. Harming a support network can block recovery.</p>
+<h3 id="recovery">Recovery</h3>
+<p>Morale lets you spend points to refresh another PC's Composure point for point. Reassurance lets you spend 2 investigative points to clear a Minor Shock's penalty for one scene. Medic lets you spend 2 points to help clear a Minor Shock caused by physical trauma. Telepathy lets you spend 2 points and make a Difficulty 4 Composure test to steady another mind. Between cases, discard all non-Continuity Shock cards and refresh, provided the character gets real time away and their Sources are intact.</p>
+<p>Persistent mental illness is treated at the start of each scenario. A character using Reassurance makes a Difficulty 4 test. Three consecutive successes across three scenarios clear the condition. A relapse restores the old condition permanently.</p>
+<hr>
+<h2 id="8-combat">8. Combat</h2>
+<p>Combat is player-facing. The GM does not roll for enemies. Use the full sequence when the fight matters. For small, uncontested actions, such as knocking out a lone guard or wrenching away a pistol, use a single Fighting test. A Fighting test uses Shooting at range and Scuffling in close quarters.</p>
+<h3 id="step-1-objectives">Step 1: Objectives</h3>
+<p>The GM picks the opposition's objective. The players agree on theirs. If they cannot agree and any player says "kill," the group objective is Kill.</p>
+<p>The objectives are Kill, Render Helpless, Gain Surrender, Beat Up, Block, Drive Away, Escape, Escape with a Captive, Gain an Item, Overrun, and Topple. Killing helpless or surrendered people is a Difficulty 6 Composure test.</p>
+<h3 id="step-2-difficulty">Step 2: Difficulty</h3>
+<p>Set one Difficulty for the whole opposition, reflecting its strength and any tactical advantage.</p>
+<p><strong>Competent opposition</strong></p>
+<table>
+<thead><tr><th>Relative Challenge</th><th>Diff (Escape)</th><th>Diff (Other)</th><th>Diff (Kill)</th><th>Toll</th></tr></thead>
+<tbody>
+<tr><td>Weak</td><td>2</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>Tough but Outmatched</td><td>2</td><td>3</td><td>4</td><td>0</td></tr>
+<tr><td>Evenly Matched</td><td>3</td><td>4</td><td>5</td><td>1</td></tr>
+<tr><td>Superior</td><td>3</td><td>4</td><td>6</td><td>1</td></tr>
+<tr><td>Vastly Superior</td><td>3</td><td>6</td><td>7</td><td>2</td></tr>
+<tr><td>Overwhelming</td><td>4</td><td>7</td><td>8</td><td>3</td></tr>
+<tr><td>Too Awful to Contemplate</td><td>5</td><td>8</td><td>10</td><td>4</td></tr>
+</tbody></table>
+<p><strong>Trained opposition (PGO strike teams)</strong></p>
+<table>
+<thead><tr><th>Relative Challenge</th><th>Diff (Escape)</th><th>Diff (Other)</th><th>Diff (Kill)</th><th>Toll</th></tr></thead>
+<tbody>
+<tr><td>Weak</td><td>2</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>Tough but Outmatched</td><td>2</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><td>Evenly Matched</td><td>3</td><td>5</td><td>4</td><td>1</td></tr>
+<tr><td>Superior</td><td>4</td><td>5</td><td>4</td><td>1</td></tr>
+<tr><td>Vastly Superior</td><td>3</td><td>6</td><td>7</td><td>2</td></tr>
+<tr><td>Overwhelming</td><td>5</td><td>7</td><td>7</td><td>2</td></tr>
+<tr><td>Too Awful to Contemplate</td><td>5</td><td>8</td><td>8</td><td>3</td></tr>
+</tbody></table>
+<p>Each PC who sits out gives the participants -1 Fighting and raises the foe's Toll by 1.</p>
+<h3 id="step-3-fight-tracker">Step 3: Fight Tracker</h3>
+<table>
+<thead><tr><th>Player</th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+<tbody>
+<tr><td>Spend</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Margin</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Total</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h3 id="step-4-declare-spends">Step 4: Declare spends</h3>
+<p>In seating order, each player states how many points of Shooting or Scuffling they spend this round. Record the number.</p>
+<h3 id="step-5-order-of-action">Step 5: Order of action</h3>
+<p>Highest spend acts first. Players spending 0 act last. Ties break by seating order. As an option, go lowest-first for narrative clarity.</p>
+<h3 id="step-6-take-turns">Step 6: Take turns</h3>
+<p>Each player, in order, describes what they are trying to accomplish and makes a Fighting test using Shooting or Scuffling plus their spend against the Difficulty. On a success, the player narrates the action and then either pays the foe's Toll from Athletics, Shooting, Scuffling, or Health, or takes the foe's Minor Injury card. On a failure, the GM narrates the foe winning. A margin of 0 or 1 means a Minor Injury; a margin of 2 or more means a Major Injury.</p>
+<p>Record the margin, which may be positive, negative, or zero. A margin above 3 truncates to 3; underline truncated margins. Add the margin to the running group total. Narrate the group as ahead when the total is 0 or more, or the enemy as ahead when it is negative.</p>
+<h3 id="step-7-name-the-victors">Step 7: Name the victors</h3>
+<p>When the last player has acted, the final total is the group's margin. If it is 0 or more, the group wins and achieves its objective. Players with positive margins narrate the finishing actions, highest first. If it is below 0, the group fails its objective. The enemy cannot hurt them further, but the situation worsens. A character who took their Final Injury is dead.</p>
+<p>A player whose margin was truncated above 3 chooses either 1 investigative point or a refresh of a general ability other than Shooting, Scuffling, Health, or Athletics.</p>
+<h3 id="step-8-composure-tests-after-deaths">Step 8: Composure tests after deaths</h3>
+<p>If anyone died, survivors make Difficulty 6 Composure tests. The Difficulty rises by 2 for each dead character after the first, by 1 for aggressors, by 1 more for aggressors if a defender died, and by 1 for defenders if aggressors died. It falls by 2 if aggressors were possessed or did not choose to attack. Success gives a Minor Shock; failure gives a Major Shock. Aggressors take Blood Debt or Fratricide; defenders take I Should Have Prevented This or Spiral into Violence.</p>
+<h3 id="tolls">Tolls</h3>
+<p>A Toll is the cost of winning a fight against a dangerous foe. Pay it from any combination of Athletics, Shooting, Scuffling, or Health. If you cannot or will not pay, take the foe's Minor Injury card instead.</p>
+<hr>
+<h2 id="9-injury-shock-and-hazards">9. Injury, Shock, and Hazards</h2>
+<h3 id="cards">Cards</h3>
+<p>Injury and Shock cards are status effects. Their text overrides the general rules. Add cards to your hand and discard them when their condition is met. At the end of a scenario, discard all cards unless they are marked Continuity, which means the card persists between cases.</p>
+<h3 id="final-cards">Final cards</h3>
+<p>In Tough mode, the third Injury card or the third Shock card is the Final card. In Forgiving mode, the fourth is the Final card. UNAPT uses Forgiving by default. A Final Injury means death, and the player narrates it. A Final Shock means the character is removed from play. A card marked Nonlethal cannot be a Final card, but it still counts toward the total.</p>
+<h3 id="sample-injury-cards">Sample Injury cards</h3>
+<table>
+<thead><tr><th>Minor</th><th>Major</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td>Grazed</td><td>Gunshot Wound</td><td>Gunfire</td></tr>
+<tr><td>Winded</td><td>Broken Ribs</td><td>Blunt trauma, falls</td></tr>
+<tr><td>Bruised</td><td>Concussed</td><td>Fists, clubs</td></tr>
+<tr><td>Cut</td><td>Deep Laceration</td><td>Knives, glass</td></tr>
+<tr><td>Twisted Ankle</td><td>Broken Leg</td><td>Falls, chases</td></tr>
+<tr><td>Singed</td><td>Burned</td><td>Fire, explosions</td></tr>
+<tr><td>Ears Ringing</td><td>Perforated Eardrum</td><td>Blasts, gunfire indoors</td></tr>
+<tr><td>Bloodied Nose</td><td>Broken Nose</td><td>Brawls</td></tr>
+<tr><td>Shoved</td><td>Thrown</td><td>Telekinesis, vehicles</td></tr>
+<tr><td>It Looks Worse Than It Is</td><td>Broken Fingers</td><td>Interrogation, torture</td></tr>
+</tbody></table>
+<p>Card format example:</p>
+<pre><code>Grazed
+Injury
+Nonlethal. -1 to all tests until you get a night&#x27;s sleep.
+Discard: a night&#x27;s sleep, or First Aid Difficulty 4.</code></pre>
+<h3 id="sample-shock-cards">Sample Shock cards</h3>
+<table>
+<thead><tr><th>Minor</th><th>Major</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td>Rattled</td><td>Shaken to the Core</td><td>Horror, near misses</td></tr>
+<tr><td>Bad Dreams</td><td>Nightmares</td><td>Esoteric contact</td></tr>
+<tr><td>On Edge</td><td>Paranoid</td><td>Being watched, PGO pressure</td></tr>
+<tr><td>Numb</td><td>Dissociation</td><td>Violence, killing</td></tr>
+<tr><td>Guilty</td><td>Blood Debt</td><td>Causing a death</td></tr>
+<tr><td>Twitchy</td><td>Flashback</td><td>Psychic intrusion</td></tr>
+</tbody></table>
+<h3 id="hazards">Hazards</h3>
+<p>Hazards are dangers outside combat. Use Athletics when harm can be dodged, such as falling, debris, fire, or a dangerous current. Use Health when harm is passive, such as poison, sickness, exposure, or a blast you could not evade. Use Composure for mental hazards.</p>
+<p>Resolve a hazard with a test. On a success, you take no card. On a failure by a margin of 0 or 1, you take a Minor card. On a failure by a margin of 2 or more, you take a Major card. Success never means taking a card.</p>
+<h3 id="discarding-cards">Discarding cards</h3>
+<p>Cards state what removes them: a night's sleep, a First Aid test, paying a price, taking a risk, or spending points, usually 1 investigative point.</p>
+<hr>
+<h2 id="10-exposure">10. Exposure</h2>
+<p>Exposure is a track from 0 to 6, separate from pools. It measures how visible UNAPT activity has become to the PGOs and the public. It rises from loud operations, witnesses, property damage, press attention, and overt supernatural displays. It falls through Public Relations spends, laying low, a convincing cover story, and cleaning up after a case. At 6, the PGOs act on you directly. Exposure is the setting's pressure valve: the cost of contact is being seen.</p>
+<hr>
+<h2 id="11-recovery-and-refresh">11. Recovery and Refresh</h2>
+<p>Investigative points refresh at the end of a case. General ability pools refresh to rating at the start of a scenario. A partial refresh tops up by a stated number and never exceeds rating. Health and Composure are non-ablative and refresh per scenario. Injury and Shock cards discard at the end of a scenario unless marked Continuity. Between cases, a character refreshes fully if they get genuine time away, and mental refresh also requires their Sources of Composure to be intact.</p>
+<hr>
+<h2 id="12-reference-tables">12. Reference Tables</h2>
+<h3 id="cherries-at-8">Cherries at 8+</h3>
+<table>
+<thead><tr><th>Ability</th><th>Cherry</th></tr></thead>
+<tbody>
+<tr><td>Athletics</td><td>Tolls cost half (each point counts as 2)</td></tr>
+<tr><td>Shooting</td><td>Once per fight, a precise called shot at normal Difficulty</td></tr>
+<tr><td>Scuffling</td><td>Once per fight, 4-point refresh for an evocative description</td></tr>
+<tr><td>Driving</td><td>Add one further land vehicle type</td></tr>
+<tr><td>Piloting</td><td>Operate any plausible aircraft, watercraft, or spacecraft</td></tr>
+<tr><td>Infiltration</td><td>1 free point in Evidence Collection</td></tr>
+<tr><td>Surveillance</td><td>1 free point in Electronic Surveillance</td></tr>
+<tr><td>Mechanics</td><td>1 free point in Document Analysis</td></tr>
+<tr><td>Explosives</td><td>1 free point in Chemistry</td></tr>
+<tr><td>Preparedness</td><td>Once per case, one out-of-budget item</td></tr>
+<tr><td>Morale</td><td>+2 extra when refreshing another PC's Composure (once per case)</td></tr>
+<tr><td>Public Relations</td><td>Spend points to suppress one Exposure incident</td></tr>
+<tr><td>Sense Trouble</td><td>Always notice when watched</td></tr>
+<tr><td>Medic</td><td>1 free point in Forensics</td></tr>
+</tbody></table>
+<h3 id="build-points">Build points</h3>
+<p>Investigative abilities give 29, 22, 20, or 18 build points for 2, 3, 4, or 5+ players, across 36 abilities. General abilities give 60 per PC. Exotic abilities cost 5 for the first point and 1 for each additional point. Every character gets Health 1, Composure 1, and Occult Studies 1 for free.</p>
+<hr>
+<h2 id="13-optional-dials">13. Optional Dials</h2>
+<p>Defaults are set; change them at the table.</p>
+<p><strong>Investigative points vs a fixed spend budget.</strong> This game uses standard investigative pools. If you switch to a fixed 2-per-session budget, rescale Telepathy's 1/2/3/4 costs first.</p>
+<p><strong>Telepathy cost.</strong> The default is gated by Inception 1 and bought with investigative points. The dial is free at rating 1 once Inception is owned, which is a significant buff.</p>
+<p><strong>Magical Practice cross-discount.</strong> The default is none. It is learned, not innate.</p>
+<p><strong>Resistance method.</strong> The default is a player-facing Difficulty. The dial is a two-sided contest.</p>
+<p><strong>Standing costs.</strong> The default is 1 Composure per unwilling Inception and 1 Health per full-force Telekinesis.</p>
+<p><strong>Roles.</strong> The five packages in section 3 are the default. You can ignore them and build a character freely if you prefer.</p>
+<hr>
+<h2 id="appendix-attribution-and-licensing">Appendix: Attribution and Licensing</h2>
+<p>This work is based on the GUMSHOE SRD (found at https://pelgranepress.com/2013/10/24/the-gumshoe-system-reference-document/), a product of Pelgrane Press, developed, written, and edited by Robin D. Laws with additional material by Kenneth Hite and Kevin Kulp, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).</p>
+<p>"GUMSHOE" is a trademark of Pelgrane Press. The following are trademarks of Pelgrane Press Ltd and may not be used in derivative works: The Esoterrorists, Mutant City Blues, Ashen Stars, Fear Itself, TimeWatch, Trail of Cthulhu, Night's Black Agents, Cthulhu Confidential, and The Yellow King Roleplaying Game.</p>
+</main>
+</body>
+</html>
